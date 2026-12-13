@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing BMI | Firman</title>
+<style>
+:root{--navy:#10243b;--blue:#1769aa;--gold:#e6b84a;--bg:#f4f7fb;--ink:#1c2938}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#10243b,#1769aa);color:white;padding:28px 18px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}h1{margin:0;font-size:clamp(27px,5vw,42px)}header p{margin:5px 0 0;color:#dce9f7}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}nav a{color:white;text-decoration:none;border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;font-size:14px}
+main{padding:22px 0 50px}.card{background:white;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 5px 22px #10243b0d}
+h2{color:var(--navy);margin:0 0 12px}.muted{color:#687789}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#eaf1f8;color:var(--navy)}input,textarea,select{width:100%;padding:11px;border:1px solid #ccd6e1;border-radius:9px;margin:5px 0 12px;font:inherit}
+label{font-weight:650;font-size:14px}.photo{width:100%;height:190px;object-fit:cover;border-radius:12px;background:#eaf0f5}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}.hero img{height:270px}
+.stat{font-size:30px;font-weight:800;color:var(--blue)}.item{border:1px solid #e2e8ef;border-radius:12px;padding:12px;margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:13px}.danger{background:#a83232}
+footer{text-align:center;padding:25px;color:#718096}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.hero img{height:210px}}
+[contenteditable="true"]{outline:1px dashed #b5c7d9;outline-offset:3px;border-radius:3px}
+</style></head>
+<body>
+<header><div class="wrap">
+<h1 contenteditable="true" data-edit>Marketing BMI — Firman</h1>
+<p contenteditable="true" data-edit>Solusi hunian, informasi promo, dan layanan konsumen</p>
+<nav><a href="#profil">Profil & Promo</a><a href="#pengaduan">Pengaduan</a><a href="#kritik">Kritik & Saran</a><a href="#rating">Rating</a><a href="#marketing">Marketing</a><a href="#penjualan">Penjualan</a><a href="#konsumen">Data Konsumen</a></nav>
+</div></header>
+<main class="wrap">
+<div class="card hero" id="profil">
+<div><h2 contenteditable="true" data-edit>Kenali Saya, Firman</h2>
+<p contenteditable="true" data-edit>Saya siap membantu Anda mendapatkan informasi hunian dan proses pembelian rumah. Hubungi saya untuk konsultasi dan jadwal survei.</p>
+<h3 contenteditable="true" data-edit>Promo & Brosur</h3><p contenteditable="true" data-edit>Tambahkan informasi promo, harga, cicilan, bonus, dan ketentuan promo di sini.</p>
+<div class="actions"><a class="btn wa" href="#" target="_blank">Chat WhatsApp</a><button class="secondary" onclick="window.print()">Cetak / Simpan PDF</button></div></div>
+<div><img class="photo" id="profilePhoto" alt="Foto profil" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23687989' font-size='24'%3EFoto Profil Firman%3C/text%3E%3C/svg%3E"><label>Ganti foto profil <input type="file" accept="image/*" onchange="photo(this,'profilePhoto')"></label></div>
+</div>
+<section class="card"><h2>Galeri Rumah & Branding</h2><p class="muted">Tambahkan foto rumah, unit contoh, lingkungan, atau materi branding.</p><input type="file" accept="image/*" multiple onchange="gallery(this)"><div class="grid" id="gallery"></div></section>
+<section class="card"><h2>Brosur & Materi Promosi</h2><label>Unggah brosur (gambar/PDF) <input type="file" multiple accept="image/*,.pdf" onchange="brochures(this)"></label><div id="brochureList"></div></section>
+<section class="card" id="pengaduan"><h2>Pengaduan Konsumen</h2><p>Isi pengaduan, lalu tekan tombol untuk mengirim melalui WhatsApp.</p><label>Nama</label><input id="complaintName" placeholder="Nama konsumen"><label>Nomor kontak</label><input id="complaintPhone" placeholder="Nomor WhatsApp"><label>Isi pengaduan</label><textarea id="complaintText" rows="4" placeholder="Jelaskan pengaduan Anda"></textarea><button onclick="sendComplaint()">Kirim pengaduan ke WhatsApp</button></section>
+<section class="card" id="kritik"><h2>Kritik & Saran</h2><label>Nama (opsional)</label><input id="feedbackName" placeholder="Nama Anda"><label>Kritik atau saran</label><textarea id="feedbackText" rows="3" placeholder="Tulis masukan Anda"></textarea><button onclick="sendFeedback()">Kirim melalui WhatsApp</button></section>
+<section class="card" id="rating"><h2>Rating Marketing</h2><p class="muted">Penilaian layanan dari konsumen.</p><div class="stat" id="ratingAverage">— / 5</div><div id="ratingList"></div><label>Nama</label><input id="rateName" placeholder="Nama"><label>Nilai</label><select id="rateValue"><option value="5">★★★★★ — Sangat puas</option><option value="4">★★★★ — Puas</option><option value="3">★★★ — Cukup</option><option value="2">★★ — Kurang</option><option value="1">★ — Tidak puas</option></select><label>Ulasan</label><textarea id="rateNote" rows="2" placeholder="Tulis pengalaman Anda"></textarea><button onclick="addRating()">Kirim rating</button></section>
+<section class="card" id="marketing"><h2>Profil Marketing</h2><div class="grid"><div><label>Nama marketing</label><input data-setting="name" value="Firman"></div><div><label>Jabatan / Area</label><input data-setting="role" placeholder="Marketing BMI — area layanan"></div><div><label>Nomor WhatsApp (format 62...)</label><input data-setting="wa" value="6285210445086" placeholder="628xxxxxxxxxx"></div><div><label>Email</label><input data-setting="email" placeholder="email@contoh.com"></div></div><label>Deskripsi / pengalaman</label><textarea data-setting="bio" rows="3" placeholder="Tuliskan pengalaman dan keunggulan layanan"></textarea><button onclick="saveSettings()">Simpan profil & WhatsApp</button></section>
+<section class="card" id="penjualan"><h2>Total Penjualan</h2><div class="grid"><div><label>Total unit terjual</label><input id="salesTotal" type="number" min="0" value="0"></div><div><label>Target penjualan</label><input id="salesTarget" type="number" min="0" value="0"></div></div><div class="stat" id="salesDisplay">0 unit</div><button onclick="saveSales()">Simpan angka penjualan</button><p class="small muted">Angka ini ditampilkan sebagai ringkasan publik. Jangan masukkan data transaksi rahasia.</p></section>
+<section class="card" id="konsumen"><h2>Data Konsumen</h2><p class="muted">Catat data seperlunya dengan persetujuan konsumen. Data tersimpan hanya di browser/perangkat ini, bukan database online.</p><div class="grid"><div><label>Nama konsumen</label><input id="customerName" placeholder="Nama lengkap"></div><div><label>Nomor telepon</label><input id="customerPhone" placeholder="Nomor kontak"></div><div><label>Minat / tipe rumah</label><input id="customerInterest" placeholder="Tipe / lokasi yang diminati"></div><div><label>Status</label><select id="customerStatus"><option>Prospek</option><option>Follow-up</option><option>Booking</option><option>Terjual</option></select></div></div><button onclick="addCustomer()">Tambah konsumen</button><div id="customerList"></div><button class="secondary" onclick="exportCustomers()">Ekspor data CSV</button></section>
+<section class="card"><h2>Pengaturan Website</h2><p class="muted">Teks yang memiliki garis putus-putus bisa diklik dan diedit langsung. Setelah mengubah teks, tekan simpan.</p><div class="actions"><button onclick="saveText()">Simpan semua perubahan teks</button><button class="secondary" onclick="copyPageLink()">Salin alamat halaman (saat sudah di-hosting)</button><button class="danger" onclick="resetLocal()">Hapus data lokal di perangkat ini</button></div><p class="small muted">Catatan: ini adalah website satu-file untuk pratinjau/penggunaan lokal. Agar bisa diakses publik melalui link, perlu diunggah ke layanan hosting. Data konsumen online yang aman memerlukan backend, login admin, dan kebijakan privasi.</p></section>
+</main><footer>© <span id="year"></span> <span contenteditable="true" data-edit>Marketing BMI — Firman</span></footer>
+<script>
+const $=id=>document.getElementById(id); let customers=JSON.parse(localStorage.getItem('bmi_customers')||'[]'), ratings=JSON.parse(localStorage.getItem('bmi_ratings')||'[]'), settings=JSON.parse(localStorage.getItem('bmi_settings')||'{"name":"Firman","role":"Marketing BMI","wa":"6285210445086"}');
+if(!settings.wa) settings.wa='6285210445086';
+if(!settings.name) settings.name='Firman';
+if(!settings.role) settings.role='Marketing BMI';
+$('year').textContent=new Date().getFullYear();
+function wa(){let n=(settings.wa||'6285210445086').replace(/\D/g,'');if(n.startsWith('0'))n='62'+n.slice(1);else if(n.startsWith('8'))n='62'+n;return n}
+function updateWA(){document.querySelectorAll('.wa').forEach(a=>a.href=wa()?'https://wa.me/'+wa():'https://wa.me/');}
+function saveSettings(){document.querySelectorAll('[data-setting]').forEach(x=>settings[x.dataset.setting]=x.value);localStorage.setItem('bmi_settings',JSON.stringify(settings));updateWA();alert('Profil tersimpan di perangkat ini.');}
+function photo(input,id){let f=input.files[0];if(f){let r=new FileReader();r.onload=()=>$(id).src=r.result;r.readAsDataURL(f)}}
+function gallery(input){[...input.files].forEach(f=>{let r=new FileReader();r.onload=()=>{let im=document.createElement('img');im.src=r.result;im.className='photo';$('gallery').append(im)};r.readAsDataURL(f)})}
+function brochures(input){[...input.files].forEach(f=>{let u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.target='_blank';a.textContent='Buka brosur: '+f.name;a.className='item';$('brochureList').append(a)})}
+function sendComplaint(){let msg=`PENGADUAN BMI\nNama: ${$('complaintName').value}\nKontak: ${$('complaintPhone').value}\nPengaduan: ${$('complaintText').value}`;sendWA(msg)}
+function sendFeedback(){sendWA(`KRITIK & SARAN\nNama: ${$('feedbackName').value}\nPesan: ${$('feedbackText').value}`)}
+function sendWA(msg){if(!wa()){alert('Isi dan simpan nomor WhatsApp marketing terlebih dahulu.');return}location.href='https://wa.me/'+wa()+'?text='+encodeURIComponent(msg)}
+function addRating(){ratings.push({n:$('rateName').value||'Anonim',v:+$('rateValue').value,t:$('rateNote').value});localStorage.setItem('bmi_ratings',JSON.stringify(ratings));renderRatings();$('rateNote').value=''}
+function renderRatings(){let avg=ratings.length?ratings.reduce((s,x)=>s+x.v,0)/ratings.length:0;$('ratingAverage').textContent=ratings.length?avg.toFixed(1)+' / 5':'Belum ada rating';$('ratingList').innerHTML=ratings.map(x=>`<div class="item"><b>${esc(x.n)}</b> — ${'★'.repeat(x.v)}<div>${esc(x.t)}</div></div>`).join('')}
+function addCustomer(){let c={n:$('customerName').value,p:$('customerPhone').value,i:$('customerInterest').value,s:$('customerStatus').value};if(!c.n){alert('Isi nama konsumen.');return}customers.push(c);localStorage.setItem('bmi_customers',JSON.stringify(customers));renderCustomers();['customerName','customerPhone','customerInterest'].forEach(x=>$(x).value='')}
+function renderCustomers(){$('customerList').innerHTML=customers.map((c,i)=>`<div class="item"><b>${esc(c.n)}</b> · ${esc(c.s)}<div>${esc(c.p)} · ${esc(c.i)}</div><button class="danger small" onclick="delCustomer(${i})">Hapus</button></div>`).join('')}
+function delCustomer(i){customers.splice(i,1);localStorage.setItem('bmi_customers',JSON.stringify(customers));renderCustomers()}
+function exportCustomers(){let rows=[['Nama','Telepon','Minat','Status'],...customers.map(c=>[c.n,c.p,c.i,c.s])];let csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='data-konsumen-bmi.csv';a.click()}
+function saveSales(){localStorage.setItem('bmi_sales',$('salesTotal').value);localStorage.setItem('bmi_target',$('salesTarget').value);renderSales()}
+function renderSales(){$('salesTotal').value=localStorage.getItem('bmi_sales')||0;$('salesTarget').value=localStorage.getItem('bmi_target')||0;$('salesDisplay').textContent=$('salesTotal').value+' unit terjual'}
+function saveText(){localStorage.setItem('bmi_text',JSON.stringify([...document.querySelectorAll('[data-edit]')].map(x=>x.innerHTML)));alert('Teks tersimpan di perangkat ini.')}
+function loadText(){let a=JSON.parse(localStorage.getItem('bmi_text')||'null');if(a)document.querySelectorAll('[data-edit]').forEach((x,i)=>{if(a[i]!==undefined)x.innerHTML=a[i]})}
+function copyPageLink(){navigator.clipboard?.writeText(location.href).then(()=>alert('Alamat halaman disalin.'))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resetLocal(){if(confirm('Hapus data konsumen, rating, profil, dan pengaturan lokal?')){['bmi_customers','bmi_ratings','bmi_settings','bmi_sales','bmi_target','bmi_text'].forEach(k=>localStorage.removeItem(k));location.reload()}}
+document.querySelectorAll('[data-setting]').forEach(x=>{if(settings[x.dataset.setting])x.value=settings[x.dataset.setting]});loadText();renderRatings();renderCustomers();renderSales();updateWA();
+</script></body></html>
